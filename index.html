@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Bouncing Hearts</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #ffe6f2;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.2);
+            margin-top: 20px;
+        }
+        
+        h1 {
+            color: #ff4081;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            color: #d81b60;
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+        
+        .bouncing-buttons-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin: 30px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #ffcce6, #ff99cc);
+            border: 3px dashed #ff4081;
+        }
+        
+        .bouncing-button {
+            position: absolute;
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: not-allowed;
+            user-select: none;
+            transition: transform 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 5;
+        }
+        
+        #button-yes {
+            background: linear-gradient(to right, #ff4081, #ff80ab);
+            color: white;
+            top: 50px;
+            left: 100px;
+            cursor: pointer !important;
+        }
+        
+        #button-no {
+            background: linear-gradient(to right, #d81b60, #ff4081);
+            color: white;
+            top: 200px;
+            left: 400px;
+        }
+        
+        .message {
+            color: #880e4f;
+            font-size: 1.2rem;
+            margin-top: 20px;
+            line-height: 1.6;
+            padding: 0 10px;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            color: #ff4081;
+            font-size: 1rem;
+        }
+        
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            opacity: 0.7;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(10px, -15px); }
+            50% { transform: translate(-5px, 5px); }
+            75% { transform: translate(-10px, -10px); }
+        }
+        
+        .instructions {
+            background-color: #fff0f7;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ff4081;
+        }
+        
+        .instructions h3 {
+            color: #d81b60;
+            margin-bottom: 8px;
+        }
+        
+        /* Secret message styles */
+        .secret-message {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .secret-message-content {
+            background: linear-gradient(135deg, #ff4081, #ff80ab);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            color: white;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            animation: popUp 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .secret-message-content::before {
+            content: "❤️";
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.1;
+            top: -40px;
+            right: -40px;
+            transform: rotate(30deg);
+        }
+        
+        .secret-message h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .secret-message p {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            font-weight: bold;
+        }
+        
+        .close-btn {
+            background-color: white;
+            color: #ff4081;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes popUp {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Celebration animation */
+        .celebration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 101;
+            display: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 20px;
+            background-color: #ff4081;
+            top: -20px;
+            animation: confettiFall 3s linear forwards;
+        }
+        
+        .confetti:nth-child(2n) {
+            background-color: #ff80ab;
+        }
+        
+        .confetti:nth-child(3n) {
+            background-color: white;
+        }
+        
+        .confetti:nth-child(5n) {
+            background-color: #ffeb3b;
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.2rem; }
+            .bouncing-button { font-size: 1.4rem; padding: 15px 30px; }
+            .bouncing-buttons-container { height: 350px; }
+            .secret-message-content { padding: 30px 20px; }
+            .secret-message h2 { font-size: 2rem; }
+            .secret-message p { font-size: 1.5rem; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .container { padding: 15px; }
+            .bouncing-buttons-container { height: 300px; }
+            .bouncing-button { font-size: 1.2rem; padding: 12px 24px; }
+            .secret-message h2 { font-size: 1.8rem; }
+            .secret-message p { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts-container">
+        <!-- Hearts will be generated by JavaScript -->
+    </div>
+    
+    <div class="container">
+        <h1><i class="fas fa-heart"></i> Will You Be My Valentine? <i class="fas fa-heart"></i></h1>
+        <p class="subtitle">Try to catch the bouncing buttons... one has a special surprise!</p>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> How it works</h3>
+            <p>These Valentine's buttons are shy! The "No" button will bounce away when you try to click it, but if you can catch the "Yes" button, you'll get a special Valentine's surprise!</p>
+        </div>
+        
+        <div class="bouncing-buttons-container" id="bouncing-area">
+            <button class="bouncing-button" id="button-yes">
+                <i class="fas fa-heart"></i> Yes! <i class="fas fa-heart"></i>
+            </button>
+            <button class="bouncing-button" id="button-no">
+                <i class="fas fa-heart-broken"></i> No <i class="fas fa-heart-broken"></i>
+            </button>
+        </div>
+        
+        <p class="message">
+            <i class="fas fa-heart" style="color:#ff4081;"></i> 
+            Try to click the "Yes" button to reveal a secret Valentine's message! The "No" button will keep running away.
+            <i class="fas fa-heart" style="color:#ff4081;"></i>
+        </p>
+        
+        <div class="footer">
+            <p>Made with <i class="fas fa-heart" style="color:#ff4081;"></i> for Valentine's Day</p>
+        </div>
+    </div>
+    
+    <!-- Secret Message Popup -->
+    <div class="secret-message" id="secret-message">
+        <div class="secret-message-content">
+            <h2>You've Accepted! 💝</h2>
+            <p>Be in my arms at 7pm on the 14th Feb</p>
+            <p style="font-size: 1.5rem; margin-top: 15px;">I can't wait to celebrate Valentine's Day with you! ❤️</p>
+            <button class="close-btn" id="close-message">Close</button>
+        </div>
+        <div class="celebration" id="celebration"></div>
+    </div>
+
+    <script>
+        // Create floating hearts in the background
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartIcons = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🤎', '🖤', '🤍', '💖', '💗', '💓', '💞', '💕'];
+        
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            
+            // Random position
+            heart.style.left = `${Math.random() * 100}%`;
+            heart.style.top = `${Math.random() * 100}%`;
+            
+            // Random size
+            const size = Math.random() * 30 + 20;
+            heart.style.fontSize = `${size}px`;
+            
+            // Random animation delay and duration
+            heart.style.animationDelay = `${Math.random() * 5}s`;
+            heart.style.animationDuration = `${Math.random() * 3 + 4}s`;
+            
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Bouncing buttons functionality
+        const buttonYes = document.getElementById('button-yes');
+        const buttonNo = document.getElementById('button-no');
+        const bouncingArea = document.getElementById('bouncing-area');
+        
+        // Get the boundaries of the bouncing area
+        const areaRect = bouncingArea.getBoundingClientRect();
+        const areaWidth = bouncingArea.clientWidth;
+        const areaHeight = bouncingArea.clientHeight;
+        
+        // Set initial positions for buttons
+        let buttonYesPos = { x: 100, y: 50 };
+        let buttonNoPos = { x: 400, y: 200 };
+        
+        // Button dimensions
+        const buttonWidth = 200;
+        const buttonHeight = 70;
+        
+        // Movement directions (1 for right/down, -1 for left/up)
+        let buttonYesDir = { x: 1, y: 1 };
+        let buttonNoDir = { x: -1, y: -1 };
+        
+        // Movement speeds
+        const buttonYesSpeed = { x: 2, y: 1.5 };
+        const buttonNoSpeed = { x: 2.2, y: 1.8 };
+        
+        // Update button positions
+        function updateButtonPositions() {
+            // Update button Yes position
+            buttonYesPos.x += buttonYesSpeed.x * buttonYesDir.x;
+            buttonYesPos.y += buttonYesSpeed.y * buttonYesDir.y;
+            
+            // Update button No position
+            buttonNoPos.x += buttonNoSpeed.x * buttonNoDir.x;
+            buttonNoPos.y += buttonNoSpeed.y * buttonNoDir.y;
+            
+            // Check for collisions with boundaries for button Yes
+            if (buttonYesPos.x <= 0 || buttonYesPos.x + buttonWidth >= areaWidth) {
+                buttonYesDir.x *= -1;
+                buttonYes.style.animation = 'bounce 0.5s ease';
+                setTimeout(() => {
+                    buttonYes.style.animation = '';
+                }, 500);
+            }
+            
+            if (buttonYesPos.y <= 0 || buttonYesPos.y + buttonHeight >= areaHeight) {
+                buttonYesDir.y *= -1;
+                buttonYes.style.animation = 'bounce 0.5s ease';
+                setTimeout(() => {
+                    buttonYes.style.animation = '';
+                }, 500);
+            }
+            
+            // Check for collisions with boundaries for button No
+            if (buttonNoPos.x <= 0 || buttonNoPos.x + buttonWidth >= areaWidth) {
+                buttonNoDir.x *= -1;
+                buttonNo.style.animation = 'bounce 0.5s ease';
+                setTimeout(() => {
+                    buttonNo.style.animation = '';
+                }, 500);
+            }
+            
+            if (buttonNoPos.y <= 0 || buttonNoPos.y + buttonHeight >= areaHeight) {
+                buttonNoDir.y *= -1;
+                buttonNo.style.animation = 'bounce 0.5s ease';
+                setTimeout(() => {
+                    buttonNo.style.animation = '';
+                }, 500);
+            }
+            
+            // Check for collision between buttons
+            const buttonYesCenter = {
+                x: buttonYesPos.x + buttonWidth / 2,
+                y: buttonYesPos.y + buttonHeight / 2
+            };
+            
+            const buttonNoCenter = {
+                x: buttonNoPos.x + buttonWidth / 2,
+                y: buttonNoPos.y + buttonHeight / 2
+            };
+            
+            const distance = Math.sqrt(
+                Math.pow(buttonYesCenter.x - buttonNoCenter.x, 2) + 
+                Math.pow(buttonYesCenter.y - buttonNoCenter.y, 2)
+            );
+            
+            if (distance < buttonWidth) {
+                // They collided! Reverse directions
+                buttonYesDir.x *= -1;
+                buttonYesDir.y *= -1;
+                buttonNoDir.x *= -1;
+                buttonNoDir.y *= -1;
+                
+                // Add bounce animation to both
+                buttonYes.style.animation = 'bounce 0.5s ease';
+                buttonNo.style.animation = 'bounce 0.5s ease';
+                setTimeout(() => {
+                    buttonYes.style.animation = '';
+                    buttonNo.style.animation = '';
+                }, 500);
+            }
+            
+            // Apply the new positions
+            buttonYes.style.left = `${buttonYesPos.x}px`;
+            buttonYes.style.top = `${buttonYesPos.y}px`;
+            
+            buttonNo.style.left = `${buttonNoPos.x}px`;
+            buttonNo.style.top = `${buttonNoPos.y}px`;
+            
+            // Continue the animation
+            requestAnimationFrame(updateButtonPositions);
+        }
+        
+        // Make No button move away when mouse approaches (Yes button doesn't move away)
+        function avoidMouse(button, event) {
+            const buttonRect = button.getBoundingClientRect();
+            const buttonCenter = {
+                x: buttonRect.left + buttonRect.width / 2,
+                y: buttonRect.top + buttonRect.height / 2
+            };
+            
+            // Calculate distance from mouse to button center
+            const distance = Math.sqrt(
+                Math.pow(event.clientX - buttonCenter.x, 2) + 
+                Math.pow(event.clientY - buttonCenter.y, 2)
+            );
+            
+            // If mouse is close to the No button, make it move away
+            if (distance < 150 && button === buttonNo) {
+                // Determine direction away from mouse
+                const dx = buttonCenter.x - event.clientX;
+                const dy = buttonCenter.y - event.clientY;
+                
+                // Normalize the direction
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const dirX = dx / length;
+                const dirY = dy / length;
+                
+                // Apply a stronger force when closer
+                const force = 150 / distance;
+                
+                // Update button position directly
+                buttonNoPos.x += dirX * force * 3;
+                buttonNoPos.y += dirY * force * 3;
+                
+                // Add a little bounce effect
+                button.style.animation = 'bounce 0.3s ease';
+                setTimeout(() => {
+                    button.style.animation = '';
+                }, 300);
+            }
+        }
+        
+        // Track mouse movement in the bouncing area
+        bouncingArea.addEventListener('mousemove', (event) => {
+            avoidMouse(buttonNo, event);
+        });
+        
+        // Secret message functionality
+        const secretMessage = document.getElementById('secret-message');
+        const closeMessageBtn = document.getElementById('close-message');
+        const celebration = document.getElementById('celebration');
+        
+        // Show secret message when Yes button is clicked
+        buttonYes.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            // Show the secret message
+            secretMessage.style.display = 'flex';
+            
+            // Create celebration confetti
+            createConfetti();
+            
+            // Play a sound effect (if allowed by browser)
+            playClickSound();
+            
+            return false;
+        });
+        
+        // Make No button completely unclickable
+        buttonNo.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            // Move the button away when clicked
+            buttonNoDir.x *= -1;
+            buttonNoDir.y *= -1;
+            buttonNo.style.animation = 'bounce 0.5s ease';
+            setTimeout(() => {
+                buttonNo.style.animation = '';
+            }, 500);
+            
+            return false;
+        });
+        
+        // Close the secret message
+        closeMessageBtn.addEventListener('click', () => {
+            secretMessage.style.display = 'none';
+            celebration.style.display = 'none';
+        });
+        
+        // Also prevent touch events for No button on mobile
+        buttonNo.addEventListener('touchstart', (event) => {
+            event.preventDefault();
+            // Move the button away when touched
+            buttonNoDir.x *= -1;
+            buttonNoDir.y *= -1;
+            buttonNo.style.animation = 'bounce 0.5s ease';
+            setTimeout(() => {
+                buttonNo.style.animation = '';
+            }, 500);
+        });
+        
+        // Create confetti for celebration
+        function createConfetti() {
+            celebration.style.display = 'block';
+            celebration.innerHTML = '';
+            
+            for (let i = 0; i < 150; i++) {
+                const confettiPiece = document.createElement('div');
+                confettiPiece.classList.add('confetti');
+                
+                // Random position
+                confettiPiece.style.left = `${Math.random() * 100}%`;
+                
+                // Random size
+                const size = Math.random() * 10 + 5;
+                confettiPiece.style.width = `${size}px`;
+                confettiPiece.style.height = `${size * 2}px`;
+                
+                // Random animation delay and duration
+                confettiPiece.style.animationDelay = `${Math.random() * 2}s`;
+                confettiPiece.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                
+                celebration.appendChild(confettiPiece);
+            }
+            
+            // Remove confetti after animation completes
+            setTimeout(() => {
+                celebration.style.display = 'none';
+            }, 4000);
+        }
+        
+        // Play a sound when Yes button is clicked
+        function playClickSound() {
+            // Create a simple beep sound using Web Audio API
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = 523.25; // C5 note
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.5);
+            } catch (e) {
+                // Sound not supported or autoplay blocked
+                console.log("Audio not supported or blocked by browser");
+            }
+        }
+        
+        // Start the animation
+        updateButtonPositions();
+        
+        // Adjust for window resize
+        window.addEventListener('resize', () => {
+            // Recalculate area dimensions
+            const newAreaRect = bouncingArea.getBoundingClientRect();
+            
+            // Keep buttons within bounds
+            if (buttonYesPos.x + buttonWidth > newAreaRect.width) {
+                buttonYesPos.x = newAreaRect.width - buttonWidth - 10;
+            }
+            
+            if (buttonYesPos.y + buttonHeight > newAreaRect.height) {
+                buttonYesPos.y = newAreaRect.height - buttonHeight - 10;
+            }
+            
+            if (buttonNoPos.x + buttonWidth > newAreaRect.width) {
+                buttonNoPos.x = newAreaRect.width - buttonWidth - 10;
+            }
+            
+            if (buttonNoPos.y + buttonHeight > newAreaRect.height) {
+                buttonNoPos.y = newAreaRect.height - buttonHeight - 10;
+            }
+        });
+    </script>
+</body>
+</html>
